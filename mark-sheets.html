@@ -19,43 +19,32 @@
 .sheet[data-kind=math1] .grids,.sheet[data-kind=math2] .grids,.sheet[data-kind=info] .grids{left:27%;right:6%;top:20%;bottom:3%}.sheet[data-kind=math1] .grid,.sheet[data-kind=math2] .grid{width:31%}.sheet[data-kind=info] .grid{width:42%}.sheet[data-kind=math1] .grid tr:nth-child(n+3) td,.sheet[data-kind=math2] .grid tr:nth-child(n+3) td,.sheet[data-kind=info] .grid tr:nth-child(n+3) td{height:4.7mm}.sheet[data-kind=math2] .grid .mark,.sheet[data-kind=info] .grid .mark,.sheet[data-kind=social] .grid .mark,.sheet[data-kind=science] .grid .mark{width:1.95mm;height:3.3mm;font-size:1.8mm}
 .sheet[data-back=true] .grids{left:4%;right:4%;top:20%;gap:3mm}.sheet[data-back=true] .grid{flex:1;min-width:0}.sheet[data-back=true] .grid .mark{width:1.9mm}.sheet[data-ranges=true] .body{inset:23% 4% 3%;display:flex;gap:6mm}.sheet[data-ranges=true] .range{padding:3mm;gap:4mm;display:flex}.sheet[data-ranges=true] .side{position:static;width:32mm}.sheet[data-ranges=true] .grid{flex:1;width:auto}.sheet[data-ranges=true] .grid .mark{width:2.3mm}.foot{position:absolute;bottom:.5%;left:2%;right:2%;font-size:1.8mm;margin:0}
 
-/* Fixed physical pitches; split large question groups into two short columns. */
-.grid{width:auto!important;flex:none!important;table-layout:fixed;border-collapse:collapse;align-self:flex-start}
-.grid th,.grid td{height:4.25mm!important;min-height:0;line-height:1;padding:0!important;font-size:2.1mm}
-.grid tr>*:first-child{width:6mm!important}
-.grid .mark,.dense .grid .mark{width:2.25mm!important;height:3.05mm!important;font-size:1.85mm!important}
-.grid col.answer{width:3.05mm}
-.grids{gap:3mm!important;justify-content:flex-start!important;align-items:flex-start!important;bottom:auto!important}
-.sheet[data-kind=japanese] .grids{left:24%;top:31%;right:3%;gap:2mm!important}
-.sheet[data-kind=reading] .grids{left:24%;top:34%;right:3%}
-.sheet[data-kind=listening] .grids{left:25%;top:29%;right:4%}
-.sheet[data-kind=social] .grids{left:46%;top:32%;right:3%;gap:2mm!important}
-.sheet[data-kind=science] .grids{left:45%;top:32%;right:3%}
-.sheet[data-ranges=true] .range{flex:0 0 auto;width:calc(50% - 3mm);align-items:flex-start}
-.sheet[data-ranges=true] .grid{width:auto!important}
-.sheet[data-kind=math1] .grids,.sheet[data-kind=math2] .grids,.sheet[data-kind=info] .grids{left:24%;right:4%;top:28%;display:grid;grid-template-columns:repeat(2,max-content);gap:4mm 5mm!important}
-.sheet[data-back=true] .grids{left:4%;right:4%;top:16%;grid-template-columns:repeat(2,max-content)}
-.question-block{display:flex;align-items:flex-start;gap:1.8mm}
-.question-block .grid col.answer{width:2.65mm}
-.question-block .grid .mark{width:1.95mm!important;height:2.85mm!important;font-size:1.7mm!important}
-.question-block .grid td,.question-block .grid th{height:3.55mm!important;font-size:1.9mm}
-.question-block .grid tr>*:first-child{width:4.5mm!important}
-.sheet[data-kind=info] .question-block .grid col.answer{width:2.5mm}
-.sheet[data-kind=math2] .question-block .grid col.answer{width:2.4mm}
-.sheet[data-kind=math2] .question-block .grid .mark{width:1.8mm!important}
-.sheet[data-kind=math1] .choice{height:auto;top:5%}
-.sheet[data-kind=info] .question-block{gap:1.5mm}
-.sheet[data-kind=info] .grids{grid-template-columns:max-content}
-.sheet[data-kind=info] .question-block .grid col.answer{width:2.65mm}
-.sheet[data-kind=info] .question-block .grid td,.sheet[data-kind=info] .question-block .grid th{height:3.35mm!important}
-.sheet[data-kind=info] .grids{top:19%;gap:2mm!important}
-.sheet[data-kind=info] .question-block{gap:3mm}
-.sheet[data-kind=info] .question-block .grid{width:auto!important}
-.sheet[data-kind=math2] .grids{top:22%}
-.sheet[data-kind=math2] .question-block .grid td,.sheet[data-kind=math2] .question-block .grid th{height:3.35mm!important}
-.sheet[data-kind=math2][data-back=true] .grids{top:15%}
-.sheet[data-kind=math1][data-back=true] .grids,.sheet[data-kind=info][data-back=true] .grids{top:15%}
-</style><header><a href="index.html">← トップ</a>　<a href="pdf-library.html">PDF教材ライブラリ</a><h1>練習用マークシート</h1><p>科目を選んで印刷またはPDF保存。A4横・倍率100％を推奨。第1・第2解答科目や裏面も選べます。公式用紙ではなく、令和8年度見本を参考にした練習用です。</p><nav id="nav"></nav><p><button id="print">選択した用紙を印刷 / PDF保存</button> <button id="all">全種類を表示</button></p><p><a href="https://www.dnc.ac.jp/albums/abm.php?d=646&amp;f=abm00005929.pdf" target="_blank" rel="noopener">大学入試センターの公式見本</a>（数学・情報の省略された裏面は練習用の推定配置）</p></header><main id="preview" class="preview"></main>
+/* Fixed coordinates measured against published R8 sample outlines. */
+.sheet{width:250mm;height:187.5mm;overflow:hidden}
+.sheet[data-kind=math1]{height:173.6mm}.sheet[data-kind=listening]{height:166.9mm}
+.grids,.sheet[data-back=true] .grids{position:absolute;display:block!important;inset:0!important;pointer-events:none}
+.grid,.sheet[data-back=true] .grid{position:absolute;table-layout:fixed;width:var(--w)!important;height:var(--h)!important;left:var(--x);top:var(--y);border-collapse:collapse;flex:none!important}
+.grid td,.grid th{border:0;padding:0!important;line-height:1;font-size:2.25mm;height:auto!important}
+.grid tr{border-bottom:.15mm solid var(--ink)}.grid tr>*:first-child{border-right:.18mm solid var(--ink);width:var(--label,6mm)!important}
+.grid tr:first-child{height:3.8mm}.grid tr:nth-child(2){height:3.3mm}
+.grid .mark,.dense .grid .mark{width:2.4mm!important;height:3.5mm!important;font-size:2mm!important;max-width:95%}
+.sheet[data-kind=math1] .grid .mark,.sheet[data-kind=math2] .grid .mark,.sheet[data-kind=info] .grid .mark,.sheet[data-kind=science] .grid .mark{width:2.25mm!important;height:3.55mm!important;font-size:1.95mm!important}
+.sheet[data-kind=math2][data-back=true] .grid .mark{width:2.25mm!important}
+.sheet[data-kind=reading] .choice,.sheet[data-kind=math1] .choice{position:absolute;left:21%;top:3%;width:23%;height:auto}
+.sheet[data-kind=math1] .choice{left:35%;width:10%}
+.choice .subjects td{font-size:2mm;padding:.7mm}
+.sheet[data-kind=social] .side,.sheet[data-kind=science] .side{left:22%;top:19%;width:20%}
+.sheet[data-kind=social] .grid,.sheet[data-kind=science] .grid{--label:5mm}
+.sheet[data-kind=listening] .guide{position:absolute;left:55%;top:46%;width:36%;height:48%;margin:0}
+.sheet[data-ranges=true] .body{inset:0;display:block}
+.sheet[data-ranges=true] .range{position:absolute;left:var(--rx);top:23%;width:43%;height:75%;padding:0;display:block}
+.sheet[data-ranges=true] .range .side{position:absolute;left:6%;top:19%;width:34%}
+.sheet[data-ranges=true] .range .grid{position:absolute;left:50%;top:9%;width:44%!important;height:89%!important}
+.sheet[data-ranges=true] .range .grid .mark{width:2.2mm!important;height:3.3mm!important}
+.top{z-index:1}.foot{font-size:1.6mm;bottom:.2%}
+.identity{left:2%;width:18%;top:2%}.identity>div:nth-child(4){margin-top:6mm}
+@media print{.sheet{margin:0 auto;break-inside:avoid}}
+</style><header><a href="index.html">← トップ</a>　<a href="pdf-library.html">PDF教材ライブラリ</a><h1>練習用マークシート</h1><p>科目を選んで印刷またはPDF保存。A4横の練習用縮尺です。公式見本の相対配置を再現していますが、実物の絶対寸法は未公表・未確認です。第1・第2解答科目や裏面も選べます。公式用紙ではなく、令和8年度見本を参考にした練習用です。</p><nav id="nav"></nav><p><button id="print">選択した用紙を印刷 / PDF保存</button> <button id="all">全種類を表示</button></p><p><a href="https://www.dnc.ac.jp/albums/abm.php?d=646&amp;f=abm00005929.pdf" target="_blank" rel="noopener">大学入試センターの公式見本</a>（数学①・情報の裏面は推定配置。数学②裏面は公式の選択問題説明図を参照）</p></header><main id="preview" class="preview"></main>
 <script>
 "use strict";
 const kana=[..."アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ"], digits=[..."123456789"], sci=[..."1234567890ab"], math=[..."−0123456789"], info=[..."0123456789abcdef"];
@@ -64,6 +53,19 @@ const mark=x=>'<span class="mark">'+x+'</span>';
 const subjects=(title,items)=>'<table class="subjects"><tr><th colspan="2">'+title+'</th></tr>'+items.map(s=>'<tr><td>'+s+'</td><td>'+mark('')+'</td></tr>').join('')+'</table>';
 const identity=()=>'<aside class="identity"><div>マーク例　良い例 <span class="mark filled"></span>　悪い例 '+mark('×')+' '+mark('・')+'</div><div>① 受験番号を記入・マーク</div><table class="idtable"><tr><th colspan="5">受験番号欄</th></tr><tr>'+['千位','百位','十位','一位','英字'].map(x=>'<th>'+x+'</th>').join('')+'</tr><tr>'+Array(5).fill('<td class="write"></td>').join('')+'</tr>'+seq(0,11).map(i=>'<tr>'+[i===0?'−':i<10?i:'0',i<10?i:'−',i<10?i:'−',i<10?i:'−',[..."ABCH KMRUXYZ".replaceAll(" ","")][i]||''].map(x=>'<td>'+mark(x)+'</td>').join('')+'</tr>').join('')+'</table><div>② 氏名・フリガナ・試験場コード</div><table class="idtable name"><tr><td>フリガナ</td><td colspan="6"></td></tr><tr><td>氏名</td><td colspan="6"></td></tr><tr><td>試験場<br>コード</td>'+Array(6).fill('<td></td>').join('')+'</tr></table></aside>';
 const grid=(title,labels,opts)=>'<table class="grid"><colgroup><col style="width:6mm">'+opts.map(()=>'<col class="answer">').join('')+'</colgroup><tr><th style="width:7mm" class="label">'+title+'</th><th colspan="'+opts.length+'">解　答　欄</th></tr><tr><td>番号</td>'+opts.map(x=>'<td>'+x+'</td>').join('')+'</tr>'+labels.map(l=>'<tr><td>'+l+'</td>'+opts.map(x=>'<td>'+mark(x)+'</td>').join('')+'</tr>').join('')+'</table>';
+// Rectangles [x,y,width,height] as fractions of the published sheet outline.
+const layout={
+ japanese:[[.239,.295,.167,.678],[.406,.295,.167,.678],[.573,.295,.167,.678],[.740,.295,.167,.678]],
+ reading:[[.239,.311,.167,.654],[.513,.311,.167,.654],[.786,.311,.167,.654]],
+ listening:[[.270,.257,.109,.536],[.391,.257,.109,.462]],
+ social:[[.469,.300,.167,.686],[.636,.300,.167,.686],[.803,.300,.167,.686]],
+ science:[[.483,.310,.214,.666],[.741,.310,.214,.666]],
+ math1:[[.272,.186,.185,.787],[.640,.186,.185,.787]],
+ math2:[[.256,.187,.199,.786],[.514,.187,.199,.786],[.772,.187,.199,.786]],
+ info:[[.295,.197,.271,.775],[.700,.197,.271,.775]]
+};
+const backLayout={math1:[[.12,.12,.20,.78],[.60,.12,.20,.78]],math2:[[.025,.12,.218,.78],[.269,.12,.218,.78],[.513,.12,.218,.78],[.757,.12,.218,.78]],info:[[.12,.12,.27,.78],[.60,.12,.27,.78]]};
+const positioned=(g,rect)=>grid(g[2]||'',g[0],g[1]).replace('class="grid"','class="grid" style="'+['x','y','w','h'].map((k,i)=>'--'+k+':'+(rect[i]*100).toFixed(3)+'%').join(';')+'"');
 const notice='<p class="instructions">注意事項　訂正は消しゴムで丁寧に消すこと。所定欄以外には記入しないこと。用紙を折ったり汚したりしないこと。</p>';
 const geos=['地理総合／歴史総合／公共','地理総合，地理探究','歴史総合，日本史探究','歴史総合，世界史探究','公共，倫理','公共，政治・経済'], sciences=['物理基礎／化学基礎／生物基礎／地学基礎','物理','化学','生物','地学'];
 const configs=[
@@ -75,7 +77,7 @@ const configs=[
 {id:'math2',name:'数学ⅡBC',pages:[{title:'数学② 解答用紙・第1面',groups:[1,2,3].map(q=>[kana,math,q])},{title:'数学② 解答用紙・第2面',back:true,groups:[4,5,6,7].map(q=>[kana,math,q])}]},
 {id:'info',name:'情報Ⅰ',pages:[{title:'情報 解答用紙・第1面',groups:[1,2].map(q=>[kana,info,q])},{title:'情報 解答用紙・第2面',back:true,groups:[3,4].map(q=>[kana,info,q])}]}
 ];
-function renderPage(p){let body;const kind=p.title.startsWith('国語')?'japanese':p.listen?'listening':p.title.startsWith('外国語')?'reading':p.title.startsWith('理科')?'science':p.title.startsWith('地理')?'social':p.title.startsWith('数学①')?'math1':p.title.startsWith('数学②')?'math2':'info';if(p.ranges){body='<div class="body">'+[1,2].map(n=>'<div class="range"><div class="side">'+subjects('出題範囲 '+n,p.ranges)+'<p class="small">範囲を1つ選択し、対応する欄に解答。</p></div>'+grid('',seq(101,25),p.opts)+'</div>').join('')+'</div>'}else{body='<div class="body">'+(p.back?'':identity())+(p.side?'<div class="side">'+subjects('解答科目欄（1科目）',p.side)+'<p class="small">基礎・総合科目は第2面に解答。</p></div>':'')+'<div class="right">'+notice+(p.choices?'<div class="choice">'+subjects('解答科目欄（1科目）',p.choices)+'</div>':'')+'<div class="grids">'+p.groups.map(g=>g[2]?'<div class="question-block">'+grid(g[2],g[0].slice(0,15),g[1])+grid('',g[0].slice(15),g[1])+'</div>':grid('',g[0],g[1])).join('')+(p.listen?'<div style="flex:1.5"><div class="guide">リスニング練習<br>音声の進行に合わせて設問ごとにマークすること。<br>第1問・第2問は2回、第3問以降は1回の放送を想定。</div></div>':'')+'</div></div></div>'}return '<section class="sheet dense" data-kind="'+kind+'" data-back="'+Boolean(p.back)+'" data-ranges="'+Boolean(p.ranges)+'" data-ink="'+(p.ink||'brown')+'"><div class="top"><h2>'+p.title+'</h2><strong>'+(p.big||'')+'</strong></div>'+body+'<div class="foot"><span>大学入学共通テスト対策　練習用・非公式</span><span>不要な解答欄は空欄のままにすること。</span></div></section>'}
+function renderPage(p){let body;const kind=p.title.startsWith('国語')?'japanese':p.listen?'listening':p.title.startsWith('外国語')?'reading':p.title.startsWith('理科')?'science':p.title.startsWith('地理')?'social':p.title.startsWith('数学①')?'math1':p.title.startsWith('数学②')?'math2':'info';if(p.ranges){body='<div class="body">'+[1,2].map(n=>'<div class="range" style="--rx:'+(n===1?'5%':'52%')+'"><div class="side">'+subjects('出題範囲 '+n,p.ranges)+'<p class="small">範囲を1つ選択し、対応する欄に解答。</p></div>'+grid('',seq(101,25),p.opts)+'</div>').join('')+'</div>'}else{body='<div class="body">'+(p.back?'':identity())+(p.side?'<div class="side">'+subjects('解答科目欄（1科目）',p.side)+'<p class="small">基礎・総合科目は第2面に解答。</p></div>':'')+'<div class="right">'+notice+(p.choices?'<div class="choice">'+subjects('解答科目欄（1科目）',p.choices)+'</div>':'')+'<div class="grids">'+p.groups.map((g,i)=>positioned(g,(p.back?backLayout[kind]:layout[kind])[i])).join('')+(p.listen?'<div style="flex:1.5"><div class="guide">リスニング練習<br>音声の進行に合わせて設問ごとにマークすること。<br>第1問・第2問は2回、第3問以降は1回の放送を想定。</div></div>':'')+'</div></div></div>'}return '<section class="sheet dense" data-kind="'+kind+'" data-back="'+Boolean(p.back)+'" data-ranges="'+Boolean(p.ranges)+'" data-ink="'+(p.ink||'brown')+'"><div class="top"><h2>'+p.title+'</h2><strong>'+(p.big||'')+'</strong></div>'+body+'<div class="foot"><span>大学入学共通テスト対策　練習用・非公式</span><span>不要な解答欄は空欄のままにすること。</span></div></section>'}
 const nav=document.getElementById('nav'),preview=document.getElementById('preview');
 let selected=configs[0].id;function show(id){selected=id;preview.innerHTML=(id==='all'?configs:configs.filter(c=>c.id===id)).flatMap(c=>c.pages).map(renderPage).join('');nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)))}
 configs.forEach(c=>{const b=document.createElement('button');b.textContent=c.name;b.dataset.id=c.id;b.onclick=()=>show(c.id);nav.appendChild(b)});document.getElementById('all').onclick=()=>show('all');document.getElementById('print').onclick=()=>window.print();show(selected);
