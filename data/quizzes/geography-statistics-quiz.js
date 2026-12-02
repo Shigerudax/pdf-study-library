@@ -1790,3 +1790,6 @@ const geographyStatisticsData = {
  aliases: {US:'米国|アメリカ|アメリカ合衆国|USA|U.S.A.|United States of America|米',GB:'英国|イギリス|UK|United Kingdom',CN:'中国|中華人民共和国|PRC',KR:'韓国|大韓民国|South Korea',RU:'ロシア|ロシア連邦|Russia',DE:'ドイツ|独|ドイツ連邦共和国',FR:'フランス|仏',IN:'インド|印度',JP:'日本|日本国',VN:'ベトナム|ヴェトナム',BR:'ブラジル|伯剌西爾',TR:'トルコ|テュルキエ|Turkey|Türkiye',CZ:'チェコ|チェコ共和国',CD:'コンゴ民主共和国|DR Congo|コンゴ民主',CG:'コンゴ共和国',AE:'UAE|アラブ首長国連邦',SA:'サウジ|サウジアラビア',NL:'オランダ|ネーデルラント',ID:'インドネシア|インドネシア共和国',EG:'エジプト|エジプトアラブ共和国',IR:'イラン|イランイスラム共和国',TW:'台湾|中華民国',HK:'香港|ホンコン',ZA:'南アフリカ|南アフリカ共和国',AU:'オーストラリア|豪州|豪',CA:'カナダ|加',IT:'イタリア|伊',ES:'スペイン|西',MX:'メキシコ|メキシコ合衆国'},
  steel: [['CN','CHN','China',1019.1],['IN','IND','India',140.8],['JP','JPN','Japan',87],['US','USA','United States',81.4],['RU','RUS','Russia',76],['KR','KOR','South Korea',66.7],['DE','DEU','Germany',35.4],['TR','TUR','Türkiye',33.7],['BR','BRA','Brazil',31.8],['IR','IRN','Iran',31]]
 };
+
+geographyStatisticsData.items.push(['観光・国際移動','訪日外客数（国籍・地域別、人、2023年推計値）','FIX:japan-in']);
+geographyStatisticsData.japanIn=[["KR","KOR","South Korea",6958500],["TW","TWN","Taiwan",4202400],["CN","CHN","China",2425000],["HK","HKG","Hong Kong",2114400],["US","USA","United States",2045900],["TH","THA","Thailand",995500],["PH","PHL","Philippines",622300],["AU","AUS","Australia",613100],["SG","SGP","Singapore",591300],["VN","VNM","Vietnam",573900]];
