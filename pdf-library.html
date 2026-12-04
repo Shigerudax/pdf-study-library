@@ -543,7 +543,7 @@ function valid(item){
   return item && typeof item.title==="string" && typeof item.file==="string" &&
     (SUBJECTS.some(s=>s.name===item.subject) && CATEGORIES.includes(item.category) || item.subject==="毎日の知識補充問題" && item.category==="毎日の知識補充問題") &&
     !item.file.startsWith("/") && !item.file.includes("..") &&
-    (item.subject==="毎日の知識補充問題"?item.file.startsWith("毎日の知識補充問題/"):item.file.startsWith(item.subject+"/"+item.category+"/")) && /\.pdf$/i.test(item.file);
+    (item.subject==="毎日の知識補充問題"?item.file.startsWith("毎日の知識補充問題/"):(item.file.startsWith(item.subject+"/"+item.category+"/") || !item.file.includes("/"))) && /\.pdf$/i.test(item.file);
 }
 function searchableText(item){
   return [item.title,item.subject,item.category,item.file,classifyTopic(item)||"",...(SUBJECT_ALIASES[item.subject]||[])].join(" ").normalize("NFKC").toLocaleLowerCase("ja");
