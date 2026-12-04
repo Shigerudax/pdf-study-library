@@ -55,8 +55,23 @@ def upload_datetime(path: Path) -> str | None:
 
 def build():
     records = []
+    overrides = json.loads((ROOT / "data/pdf-material-overrides.json").read_text(encoding="utf-8"))
+    active = {file: entry for file, entry in overrides.items() if (ROOT / file).is_file()}
+    replacements = {entry["replaces"]: file for file, entry in active.items() if "replaces" in entry}
     for subject in SUBJECTS:
         for category in CATEGORIES:
+            for file, entry in active.items():
+                original = entry.get("replaces")
+                if original and (ROOT / original).is_file():
+                    continue
+                if (entry["subject"], entry["category"]) == (subject, category):
+                    records.append({
+                        "title": entry["title"],
+                        "subject": subject,
+                        "category": category,
+                        "file": file,
+                        "uploaded_at": upload_datetime(ROOT / file),
+                    })
             directory = ROOT / subject / category
             if not directory.is_dir():
                 continue
@@ -64,12 +79,13 @@ def build():
                 if not path.is_file() or path.suffix.lower() != ".pdf":
                     continue
                 relative = path.relative_to(ROOT).as_posix()
+                relative = replacements.get(relative, relative)
                 records.append({
-                    "title": title_from_filename(path.name),
+                    "title": active[relative]["title"] if relative in active else title_from_filename(path.name),
                     "subject": subject,
                     "category": category,
                     "file": relative,
-                    "uploaded_at": upload_datetime(path),
+                    "uploaded_at": upload_datetime(ROOT / relative),
                 })
     daily_dir = ROOT / "毎日の知識補充問題"
     if daily_dir.is_dir():

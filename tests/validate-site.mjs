@@ -34,7 +34,13 @@ for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
 }
 const materials=JSON.parse(read('materials.json'));assert(unique(materials.map(m=>m.file)));
 for(const m of materials){assert(nonempty(m.title)&&fs.existsSync(m.file)&&m.file.toLowerCase().endsWith('.pdf'),m.file);}
-const tracked=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(f=>/^(英語|数学|国語|理科|社会|情報|毎日の知識補充問題)\/.+\.pdf$/i.test(f));
+const trackedFiles = new Set(execFileSync('git', ['ls-files', '-z'], {encoding:'utf8'}).split('\0'));
+const overrides = Object.entries(JSON.parse(read('data/pdf-material-overrides.json')))
+  .filter(([file]) => trackedFiles.has(file));
+const rootMaterials = new Set(overrides.map(([file]) => file));
+const replaced = new Set(overrides.map(([,entry]) => entry.replaces));
+const tracked = [...trackedFiles].filter(file => rootMaterials.has(file) ||
+  (!replaced.has(file) && /^(英語|数学|国語|理科|社会|情報|毎日の知識補充問題)\/.+\.pdf$/i.test(file)));
 assert.deepEqual(materials.map(m=>m.file).sort(),tracked.sort(),'PDF index differs from tracked files');
 console.log('Validated '+count+' quiz questions, '+materials.length+' PDFs, grading and static local links');
 
