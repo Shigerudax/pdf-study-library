@@ -15,5 +15,10 @@
     "subject": "社会",
     "category": "共通テスト用",
     "replaces": "社会/共通テスト用/共通テスト地理総合・地理探究_第１回_解答・解説.pdf"
+  },
+  "英語/二次試験用/kyoto_english_short_translation_5.pdf": {
+    "title": "京大英語 本番レベル短文和訳5問（解答解説付き）",
+    "subject": "英語",
+    "category": "二次試験用"
   }
 }
