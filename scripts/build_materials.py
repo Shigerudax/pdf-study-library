@@ -60,7 +60,11 @@ def build():
     replacements = {entry["replaces"]: file for file, entry in active.items() if "replaces" in entry}
     for subject in SUBJECTS:
         for category in CATEGORIES:
+            directory = ROOT / subject / category
             for file, entry in active.items():
+                pdf = ROOT / file
+                if pdf.is_relative_to(directory) and pdf.suffix.lower() == ".pdf":
+                    continue
                 original = entry.get("replaces")
                 if original and (ROOT / original).is_file():
                     continue
@@ -72,7 +76,6 @@ def build():
                         "file": file,
                         "uploaded_at": upload_datetime(ROOT / file),
                     })
-            directory = ROOT / subject / category
             if not directory.is_dir():
                 continue
             for path in sorted(directory.rglob("*"), key=lambda p: p.as_posix().casefold()):
