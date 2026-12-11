@@ -207,12 +207,22 @@ document.addEventListener("keydown",e=>{
  if(/^[1-4]$/.test(e.key)&&session?.answers[session.index]===null){e.preventDefault();mark(Number(e.key)-1)}
 });
 
+const englishFourChoiceCount=pools.get("subject:英語").length;
+const englishOrderCount=210;
+$("english-subject-count").textContent=(englishFourChoiceCount+englishOrderCount)+"問（4択"+englishFourChoiceCount+"・整序"+englishOrderCount+"）";
+$("english-four-choice-count").textContent="（"+englishFourChoiceCount+"問）";
+$("kyoto-vocabulary-count").textContent="（"+pools.get("en-kyoto-past").length+"問）";
+
 for(const b of document.querySelectorAll("[data-pool]")){
  const key=b.dataset.pool;
  if(!pools.has(key))throw Error("Unknown question pool: "+key);
+ const count=pools.get(key).length;
+ if(key==="en-kyoto-past")b.textContent=count+"問から出題";
+ const annualCount=b.querySelector("[data-annual-count]");
+ if(annualCount)annualCount.textContent=count+"問｜4択・解説付き";
  b.addEventListener("click",()=>openSetup(key));b.disabled=false;
 }
-$("intro").textContent="4択演習 "+bank.size+"問・英文整序210問・都市名当て60問を収録。科目・分野を選び、出題数を指定して学習できます。";
+$("intro").textContent="4択演習 "+bank.size+"問・英文整序"+englishOrderCount+"問・都市名当て60問を収録。科目・分野を選び、出題数を指定して学習できます。";
 updateDashboard();
 $("startup-status").textContent="";
 $("startup-status").hidden=true;
